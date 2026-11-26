@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Centrum Astronomiczne – strona projektu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f1ee; --surface:#ffffff; --ink:#1b1f3b; --muted:#5a5f7d; --line:#cfd2e3; --accent:#9a6a00; --sky:#e4e7f6;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#12163a;--surface:#1a1f4a;--ink:#eceefb;--muted:#a7acd0;--line:#343a74;--accent:#f2c14e;--sky:#0d1030;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#12163a;--surface:#1a1f4a;--ink:#eceefb;--muted:#a7acd0;--line:#343a74;--accent:#f2c14e;--sky:#0d1030;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Public Sans",system-ui,sans-serif}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding-top:1rem;padding-bottom:1rem}
+.brand{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.2rem;text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;color:var(--muted);padding:.25rem 0;border-bottom:2px solid transparent;font-weight:500}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="page"]{color:var(--ink);border-color:var(--accent)}
+main{min-height:60vh}
+.view{padding:3rem 0 4rem}
+.crumbs{font-size:.95rem;color:var(--muted);margin-bottom:1.5rem}
+.crumbs a{color:var(--muted)}
+h1{font-size:clamp(2.2rem,6vw,3.6rem)}
+h2{font-size:1.7rem;margin-bottom:1rem}
+p{max-width:40rem}
+.lead{font-size:1.2rem;color:var(--muted)}
+
+/* Strona główna */
+.hero{background:var(--sky);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-top:3rem;padding-bottom:1rem}
+.hero p{margin:1rem 0 0}
+.sky{display:block;width:100%;height:auto;margin-top:1rem}
+.sky .link line{stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 6}
+.sky .bg circle{fill:var(--muted);opacity:.55}
+.sky .node circle{fill:var(--accent);transition:r .15s}
+.sky .node text{fill:var(--ink);font:600 15px "Public Sans",system-ui,sans-serif}
+.sky .node a:hover circle,.sky .node a:focus-visible circle{r:12}
+.sky a{outline:none}
+.sky a:focus-visible text{text-decoration:underline}
+.about{margin-top:1rem}
+.more{font-weight:600;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* Zespół */
+.team{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.person{padding:1rem 1.25rem;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--surface);border-radius:6px}
+.person b{display:block;font-family:"Fraunces",Georgia,serif;font-size:1.15rem;font-weight:600}
+.person small{display:block;color:var(--muted);font-size:.95rem}
+.person a{font-size:.95rem}
+
+/* Harmonogram */
+.timeline{list-style:none;margin:2rem 0 0;max-width:42rem;padding:0 0 0 1.5rem;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 1.75rem 1rem}
+.timeline li::before{content:"";position:absolute;left:-1.5rem;top:.5rem;width:.9rem;height:.9rem;margin-left:-.45rem;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.timeline time{display:block;font-weight:600}
+.stage{font-size:1.3rem;margin:2.5rem 0 0}
+.stage + .timeline{margin-top:1.25rem}
+
+.doc{display:inline-flex;gap:.6rem;align-items:center;margin-top:1.5rem;padding:.85rem 1.25rem;border-radius:6px;background:var(--accent);color:#14173a;font-weight:600;text-decoration:none}
+.doc:hover{filter:brightness(1.08)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+footer .wrap{padding-top:1.5rem;padding-bottom:1.5rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#start">Centrum Astronomiczne</a>
+    <nav aria-label="Główna nawigacja">
+      <ul>
+        <li><a href="#start" data-nav="start">Start</a></li>
+        <li><a href="#opis" data-nav="opis">Opis projektu</a></li>
+        <li><a href="#zespol" data-nav="zespol">Zespół</a></li>
+        <li><a href="#harmonogram" data-nav="harmonogram">Harmonogram</a></li>
+        <li><a href="#dokumentacja" data-nav="dokumentacja">Dokumentacja</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="view" id="start" hidden style="padding:0">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Centrum Astronomiczne</h1>
+      <p class="lead">Strona projektu. Wybierz gwiazdę, aby przejść do opisu, zespołu, harmonogramu lub dokumentacji.</p>
+      <svg class="sky" viewBox="0 0 800 300" role="group" aria-label="Mapa nieba z odnośnikami do podstron">
+        <g class="bg" aria-hidden="true">
+          <circle cx="40" cy="40" r="1.5"/><circle cx="120" cy="250" r="2"/><circle cx="210" cy="30" r="1.2"/>
+          <circle cx="330" cy="270" r="1.5"/><circle cx="410" cy="22" r="2"/><circle cx="520" cy="285" r="1.3"/>
+          <circle cx="610" cy="40" r="1.6"/><circle cx="700" cy="270" r="1.4"/><circle cx="765" cy="120" r="2"/>
+          <circle cx="60" cy="150" r="1.2"/><circle cx="460" cy="150" r="1.2"/><circle cx="290" cy="40" r="1"/>
+        </g>
+        <g class="link" aria-hidden="true">
+          <line x1="150" y1="200" x2="320" y2="95"/>
+          <line x1="320" y1="95" x2="520" y2="190"/>
+          <line x1="520" y1="190" x2="670" y2="80"/>
+        </g>
+        <g class="node">
+          <a href="#opis"><circle cx="150" cy="200" r="9"/><text x="150" y="238" text-anchor="middle">Opis projektu</text></a>
+          <a href="#zespol"><circle cx="320" cy="95" r="9"/><text x="320" y="68" text-anchor="middle">Zespół</text></a>
+          <a href="#harmonogram"><circle cx="520" cy="190" r="9"/><text x="520" y="228" text-anchor="middle">Harmonogram</text></a>
+          <a href="#dokumentacja"><circle cx="670" cy="80" r="9"/><text x="670" y="58" text-anchor="middle">Dokumentacja</text></a>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:2rem;padding-bottom:4rem">
+    <div class="about">
+      <h2>O projekcie</h2>
+      <p>Wirtualny spacer 3D po piwnicach obserwatorium. Zaprojektujemy interaktywną aplikację internetową, w której można zwiedzać pomieszczenia i korytarze obserwatorium w widoku pierwszoosobowym.</p>
+      <p><a class="more" href="#opis">Więcej</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="opis" hidden>
+  <div class="wrap">
+    <p class="crumbs"><a href="#start">Start</a> / Opis projektu</p>
+    <h1>Opis projektu</h1>
+    <p class="lead" style="margin-top:1.25rem">Wirtualny spacer 3D po piwnicach obserwatorium. Zaprojektujemy interaktywną aplikację internetową, w której można zwiedzać pomieszczenia i korytarze obserwatorium w widoku pierwszoosobowym.</p>
+    <p>Model 3D powstanie ze skanów wykonanych na miejscu (metoda skanowania lub Gaussian Splatting, którą wybierzemy w grudniu). Aplikacja będzie miała sterowanie pierwszoosobowe, prosty interfejs oraz punkty informacyjne z opisami historycznymi.</p>
+    <p>Postępy prac opisuje <a href="#harmonogram">harmonogram</a>, a osoby odpowiedzialne za poszczególne części znajdziesz w zakładce <a href="#zespol">Zespół</a>.</p>
+    
+  </div>
+</section>
+
+<section class="view" id="zespol" hidden>
+  <div class="wrap">
+    <p class="crumbs"><a href="#start">Start</a> / Zespół</p>
+    <h1>Zespół</h1>
+    <p class="lead" style="margin-top:1.25rem">Osoby prowadzące projekt i obszary, za które odpowiadają.</p>
+    <ul class="team">
+      <li class="person"><div><b>Michał Burzański</b><small>Koordynator projektu</small></div></li>
+      <li class="person"><div><b>Hubert Brończyk</b><small>Kierownik projektu, back-end</small></div></li>
+      <li class="person"><div><b>Filip Litke</b><small>Strona projektu</small></div></li>
+      <li class="person"><div><b>Kazimierz Gańcza</b><small>Strona projektu</small></div></li>
+      <li class="person"><div><b>Konrad Michalczyk</b><small>Zdjęcia, dokumentacja, harmonogram</small></div></li>
+      <li class="person"><div><b>Kamil Głowacki</b><small>Opis</small></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="view" id="harmonogram" hidden>
+  <div class="wrap">
+    <p class="crumbs"><a href="#start">Start</a> / Harmonogram</p>
+    <h1>Harmonogram</h1>
+    <h2 class="stage">Start projektu</h2>
+    <ol class="timeline"><li><time>23.10.2026</time>Pierwsze spotkanie zespołu, burza mózgów, wstępna analiza koncepcji i spisanie pomysłów.</li><li><time>26.11.2026</time>Wybór tematu projektu (Wirtualny spacer 3D po piwnicach obserwatorium), utworzenie strony internetowej projektu, podział ról i obowiązków w zespole oraz zaplanowanie dalszych prac.</li></ol>
+    <h2 class="stage">Etap I – Koncepcja i przygotowanie</h2>
+    <ol class="timeline"><li><time>Grudzień 2026 (połowa miesiąca)</time>Spotkanie organizacyjne: ostateczny wybór stosu technologicznego (metoda skanowania 3D / Gaussian Splatting oraz silnik webowy).</li><li><time>Grudzień 2026 (koniec miesiąca)</time>Ustalenie oficjalnej nazwy projektu, zdefiniowanie grupy docelowej (profilu użytkownika) oraz specyfikacja wymagań funkcjonalnych.</li></ol>
+    <h2 class="stage">Etap II – Pozyskanie danych i budowa modelu 3D</h2>
+    <ol class="timeline"><li><time>Styczeń 2027</time>Wizja lokalna w piwnicach obserwatorium, zaplanowanie trasy i oświetlenia oraz przeprowadzenie próbnych skanów i nagrań testowych.</li><li><time>Luty 2027</time>Właściwa akwizycja danych w terenie (skanowanie wszystkich pomieszczeń i korytarzy) oraz wstępne przetwarzanie materiału.</li><li><time>Marzec 2027</time>Generowanie finalnego modelu 3D, oczyszczanie geometrii, przygotowanie kolizji (ścian) oraz optymalizacja pod kątem wydajności w przeglądarce.</li></ol>
+    <h2 class="stage">Etap III – Aplikacja webowa, testy i wdrożenie</h2>
+    <ol class="timeline"><li><time>Kwiecień 2027</time>Implementacja interaktywnego spaceru 3D na stronie WWW (sterowanie pierwszoosobowe, interfejs użytkownika, punkty informacyjne z opisami historycznymi).</li><li><time>Maj 2027</time>Testy wydajnościowe na różnych urządzeniach i przeglądarkach, optymalizacja ładowania sceny oraz wdrożenie poprawek UX.</li><li><time>Czerwiec 2027</time>Finalizacja dokumentacji projektowej, publikacja gotowej wersji aplikacji i prezentacja końcowa projektu.</li></ol>
+  </div>
+</section>
+
+<section class="view" id="dokumentacja" hidden>
+  <div class="wrap">
+    <p class="crumbs"><a href="#start">Start</a> / Dokumentacja</p>
+    <h1>Dokumentacja</h1>
+    <p class="lead" style="margin-top:1.25rem">Pełna dokumentacja projektu jest dostępna w formacie PDF.</p>
+    <a class="doc" href="#dokumentacja" id="pdf">Pobierz dokumentację (PDF)</a>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">Centrum Astronomiczne – strona projektu</div></footer>
+
+<script>
+(function(){
+  var views=["start","opis","zespol","harmonogram","dokumentacja"];
+  function show(){
+    var id=(location.hash||"#start").slice(1);
+    if(views.indexOf(id)<0)id="start";
+    views.forEach(function(v){
+      document.getElementById(v).hidden=(v!==id);
+    });
+    document.querySelectorAll("nav a").forEach(function(a){
+      if(a.getAttribute("data-nav")===id)a.setAttribute("aria-current","page");
+      else a.removeAttribute("aria-current");
+    });
+    var titles={start:"Centrum Astronomiczne – strona projektu",opis:"Opis projektu",zespol:"Zespół",harmonogram:"Harmonogram",dokumentacja:"Dokumentacja"};
+    document.title=id==="start"?titles.start:titles[id]+" – Centrum Astronomiczne";
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",show);
+  show();
+})();
+</script>
+</body>
+</html>
