@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Centrum Astronomiczne – strona projektu</title>
+<title>Wirtualny spacer po obserwatorium w Piwnicach – strona projektu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,41 +19,72 @@
 :root[data-theme="dark"]{--bg:#12163a;--surface:#1a1f4a;--ink:#eceefb;--muted:#a7acd0;--line:#343a74;--accent:#f2c14e;--sky:#0d1030;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Public Sans",system-ui,sans-serif}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Public Sans",system-ui,sans-serif}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
 h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
 .wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
 header.top{border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding-top:1rem;padding-bottom:1rem}
-.brand{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.2rem;text-decoration:none}
+.brand{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.2rem;text-decoration:none;display:inline-flex;align-items:center;min-height:1.4em}
 nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;list-style:none;margin:0;padding:0}
 nav a{text-decoration:none;color:var(--muted);padding:.25rem 0;border-bottom:2px solid transparent;font-weight:500}
 nav a:hover{color:var(--ink)}
 nav a[aria-current="page"]{color:var(--ink);border-color:var(--accent)}
-main{min-height:60vh}
+main{flex:1}
 .view{padding:3rem 0 4rem}
-.crumbs{font-size:.95rem;color:var(--muted);margin-bottom:1.5rem}
-.crumbs a{color:var(--muted)}
 h1{font-size:clamp(2.2rem,6vw,3.6rem)}
 h2{font-size:1.7rem;margin-bottom:1rem}
 p{max-width:40rem}
 .lead{font-size:1.2rem;color:var(--muted)}
 
 /* Strona główna */
-.hero{background:var(--sky);border-bottom:1px solid var(--line)}
-.hero .wrap{padding-top:3rem;padding-bottom:1rem}
-.hero p{margin:1rem 0 0}
-.sky{display:block;width:100%;height:auto;margin-top:1rem}
+.hero{position:relative;overflow:hidden;background:var(--sky);border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;z-index:1;padding-top:3rem;padding-bottom:.5rem}
+.hero p{margin:1rem 0 0;max-width:none;text-align:justify}
+.hero h1{font-size:clamp(1.90rem,4.5vw,2.95rem)}
+.about p{max-width:none;text-align:justify}
+.sky{display:block;width:100%;height:auto;margin-top:1.75rem}
+.sky-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sky .link line{stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 6}
-.sky .bg circle{fill:var(--muted);opacity:.55}
+.sky-bg circle{fill:var(--ink);opacity:.2;animation:twinkle 3.2s ease-in-out infinite}
+.sky-bg circle:nth-child(2n){animation-name:twinkle-soft;animation-duration:5.4s;animation-delay:-1.2s}
+.sky-bg circle:nth-child(3n){animation-duration:2.3s;animation-delay:-2.7s}
+.sky-bg circle:nth-child(4n){animation-name:twinkle-soft;animation-duration:6.1s;animation-delay:-0.5s}
+.sky-bg circle:nth-child(5n){animation-duration:3.9s;animation-delay:-3.4s}
+.sky-bg circle:nth-child(7n){animation-duration:1.9s;animation-delay:-1.8s}
+
+@keyframes twinkle{
+  0%,100%{opacity:.12}
+  50%{opacity:.95}
+}
+@keyframes twinkle-soft{
+  0%,100%{opacity:.3}
+  50%{opacity:.7}
+}
+
 .sky .node circle{fill:var(--accent);transition:r .15s}
 .sky .node text{fill:var(--ink);font:600 15px "Public Sans",system-ui,sans-serif}
 .sky .node a:hover circle,.sky .node a:focus-visible circle{r:12}
 .sky a{outline:none}
 .sky a:focus-visible text{text-decoration:underline}
 .about{margin-top:1rem}
-.more{font-weight:600;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.more{font-weight:600;text-decoration-color: var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.more:hover{text-decoration-color:#d6a941}
+.highlights{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin:1.5rem 0}
+.hl-item{padding:1rem 1.15rem;background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--accent);border-radius:6px}
+.hl-item strong{display:block;font-family:"Fraunces",Georgia,serif;font-size:1.05rem;margin-bottom:.35rem}
+.hl-item span{display:block;font-size:.95rem;color:var(--muted);line-height:1.5;text-wrap:balance}
+
+/* Opis projektu */
+#opis p{max-width:none;text-align:justify;margin:0 0 1.25rem}
+#opis ul{max-width:none;padding-left:1.25rem;margin:0 0 1.5rem}
+#opis li{margin-bottom:.75rem;text-align:justify}
+#opis h2{margin-top:2.25rem;padding-top:2rem;margin-bottom:1rem;border-top:1px solid var(--line)}
+#opis .opis-end{margin-top:2rem;padding-top:1.75rem;border-top:1px solid var(--line)}
+#opis p a{color:var(--accent);text-decoration:none}
+#opis p a:hover{text-decoration:underline;text-underline-offset:4px}
+#opis{padding-bottom:1.75rem}
 
 /* Zespół */
 .team{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
@@ -63,24 +94,30 @@ p{max-width:40rem}
 .person a{font-size:.95rem}
 
 /* Harmonogram */
-.timeline{list-style:none;margin:2rem 0 0;max-width:42rem;padding:0 0 0 1.5rem;border-left:2px solid var(--line)}
-.timeline li{position:relative;padding:0 0 1.75rem 1rem}
+.timeline{list-style:none;margin:2rem 0 0;max-width:50rem;padding:0 0 0 1.5rem;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 1.75rem 1rem;text-align:justify}
 .timeline li::before{content:"";position:absolute;left:-1.5rem;top:.5rem;width:.9rem;height:.9rem;margin-left:-.45rem;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
 .timeline time{display:block;font-weight:600}
 .stage{font-size:1.3rem;margin:2.5rem 0 0}
 .stage + .timeline{margin-top:1.25rem}
 
+/* Dokumentacja */
+#dokumentacja .sep{margin-top:2.25rem;padding-top:2rem;border-top:1px solid var(--line);max-width:none}
 .doc{display:inline-flex;gap:.6rem;align-items:center;margin-top:1.5rem;padding:.85rem 1.25rem;border-radius:6px;background:var(--accent);color:#14173a;font-weight:600;text-decoration:none}
 .doc:hover{filter:brightness(1.08)}
+.doc.disabled{opacity:.5;cursor:not-allowed;filter:none}
+
+/* Stopka */
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
-footer .wrap{padding-top:1.5rem;padding-bottom:1.5rem}
+footer .wrap{padding-top:1.5rem;padding-bottom:1.5rem;text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#start">Centrum Astronomiczne</a>
+    <a class="brand" href="#start"><span id="brand-type">Interaktywny spacer 3D</span><span class="cursor" aria-hidden="true">|</span></a>
     <nav aria-label="Główna nawigacja">
       <ul>
         <li><a href="#start" data-nav="start">Start</a></li>
@@ -97,16 +134,36 @@ footer .wrap{padding-top:1.5rem;padding-bottom:1.5rem}
 
 <section class="view" id="start" hidden style="padding:0">
   <div class="hero">
+    <svg class="sky-bg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle cx="45" cy="65" r="1.6"/><circle cx="110" cy="180" r="1.1"/><circle cx="80" cy="340" r="1.8"/>
+      <circle cx="155" cy="490" r="1.3"/><circle cx="215" cy="110" r="1.5"/><circle cx="265" cy="275" r="1.0"/>
+      <circle cx="310" cy="55" r="1.4"/><circle cx="355" cy="430" r="1.7"/><circle cx="410" cy="175" r="1.2"/>
+      <circle cx="465" cy="535" r="1.5"/><circle cx="520" cy="85" r="1.8"/><circle cx="575" cy="245" r="1.1"/>
+      <circle cx="625" cy="485" r="1.6"/><circle cx="685" cy="135" r="1.3"/><circle cx="740" cy="365" r="1.5"/>
+      <circle cx="795" cy="50" r="1.2"/><circle cx="850" cy="515" r="1.7"/><circle cx="910" cy="195" r="1.4"/>
+      <circle cx="965" cy="425" r="1.1"/><circle cx="1025" cy="105" r="1.6"/><circle cx="1085" cy="295" r="1.3"/>
+      <circle cx="1140" cy="545" r="1.8"/><circle cx="1195" cy="155" r="1.1"/><circle cx="1255" cy="465" r="1.4"/>
+      <circle cx="1315" cy="75" r="1.7"/><circle cx="1370" cy="255" r="1.2"/><circle cx="1425" cy="395" r="1.5"/>
+      <circle cx="1485" cy="125" r="1.3"/><circle cx="1540" cy="315" r="1.8"/><circle cx="1570" cy="510" r="1.1"/>
+      <circle cx="30" cy="445" r="1.2"/><circle cx="135" cy="310" r="0.9"/><circle cx="190" cy="45" r="1.4"/>
+      <circle cx="245" cy="555" r="1.1"/><circle cx="295" cy="195" r="1.7"/><circle cx="385" cy="335" r="0.9"/>
+      <circle cx="445" cy="115" r="1.3"/><circle cx="495" cy="295" r="1.6"/><circle cx="545" cy="410" r="1.0"/>
+      <circle cx="605" cy="160" r="1.4"/><circle cx="655" cy="330" r="0.9"/><circle cx="715" cy="555" r="1.7"/>
+      <circle cx="770" cy="185" r="1.1"/><circle cx="825" cy="390" r="1.3"/><circle cx="885" cy="70" r="1.6"/>
+      <circle cx="940" cy="285" r="0.9"/><circle cx="995" cy="550" r="1.4"/><circle cx="1055" cy="175" r="1.1"/>
+      <circle cx="1115" cy="385" r="1.7"/><circle cx="1170" cy="65" r="1.0"/><circle cx="1225" cy="285" r="1.3"/>
+      <circle cx="1285" cy="560" r="1.5"/><circle cx="1345" cy="170" r="0.9"/><circle cx="1400" cy="520" r="1.4"/>
+      <circle cx="1455" cy="215" r="1.1"/><circle cx="1515" cy="445" r="1.6"/><circle cx="70" cy="235" r="1.0"/>
+      <circle cx="175" cy="385" r="1.5"/><circle cx="335" cy="495" r="1.2"/><circle cx="430" cy="395" r="1.4"/>
+      <circle cx="590" cy="50" r="1.1"/><circle cx="670" cy="230" r="1.6"/><circle cx="815" cy="120" r="0.9"/>
+      <circle cx="925" cy="475" r="1.3"/><circle cx="1040" cy="465" r="1.0"/><circle cx="1160" cy="235" r="1.5"/>
+      <circle cx="1275" cy="130" r="1.2"/><circle cx="1390" cy="325" r="0.9"/><circle cx="1505" cy="65" r="1.4"/>
+      <circle cx="95" cy="545" r="1.1"/><circle cx="755" cy="465" r="1.3"/><circle cx="1215" cy="385" r="1.0"/>
+    </svg>
     <div class="wrap">
-      <h1>Centrum Astronomiczne</h1>
-      <p class="lead">Strona projektu. Wybierz gwiazdę, aby przejść do opisu, zespołu, harmonogramu lub dokumentacji.</p>
+      <h1>Wirtualny spacer po Obserwatorium Astronomicznym UMK w Piwnicach</h1>
+      <p class="lead">Wybierz gwiazdę, aby poznać szczegóły projektu, skład zespołu, harmonogram prac lub dokumentację.</p>
       <svg class="sky" viewBox="0 0 800 300" role="group" aria-label="Mapa nieba z odnośnikami do podstron">
-        <g class="bg" aria-hidden="true">
-          <circle cx="40" cy="40" r="1.5"/><circle cx="120" cy="250" r="2"/><circle cx="210" cy="30" r="1.2"/>
-          <circle cx="330" cy="270" r="1.5"/><circle cx="410" cy="22" r="2"/><circle cx="520" cy="285" r="1.3"/>
-          <circle cx="610" cy="40" r="1.6"/><circle cx="700" cy="270" r="1.4"/><circle cx="765" cy="120" r="2"/>
-          <circle cx="60" cy="150" r="1.2"/><circle cx="460" cy="150" r="1.2"/><circle cx="290" cy="40" r="1"/>
-        </g>
         <g class="link" aria-hidden="true">
           <line x1="150" y1="200" x2="320" y2="95"/>
           <line x1="320" y1="95" x2="520" y2="190"/>
@@ -124,7 +181,22 @@ footer .wrap{padding-top:1.5rem;padding-bottom:1.5rem}
   <div class="wrap" style="padding-top:2rem;padding-bottom:4rem">
     <div class="about">
       <h2>O projekcie</h2>
-      <p>Wirtualny spacer 3D po piwnicach obserwatorium. Zaprojektujemy interaktywną aplikację internetową, w której można zwiedzać pomieszczenia i korytarze obserwatorium w widoku pierwszoosobowym.</p>
+      <p>Interaktywna aplikacja webowa pozwalająca na wirtualne zwiedzanie terenu Obserwatorium Astronomicznego UMK w Piwnicach (w perspektywie pierwszoosobowej) i odkrywanie jego historii oraz unikalnej infrastruktury badawczej.</p>
+      <div class="highlights">
+    <div class="hl-item">
+    <strong>Swobodna eksploracja</strong>
+    <span>Poruszanie się po terenie placówki w widoku 3D (FPP).</span>
+  </div>
+  <div class="hl-item">
+    <strong>Punkty wiedzy</strong>
+    <span>Historia instytutu, ciekawostki i opisy instrumentarium naukowego.</span>
+  </div>
+  <div class="hl-item">
+    <strong>Dostęp w przeglądarce</strong>
+    <span>Działanie bezpośrednio na stronie WWW bez instalowania wtyczek.</span>
+  </div>
+</div>
+
       <p><a class="more" href="#opis">Więcej</a></p>
     </div>
   </div>
@@ -132,41 +204,69 @@ footer .wrap{padding-top:1.5rem;padding-bottom:1.5rem}
 
 <section class="view" id="opis" hidden>
   <div class="wrap">
-    <p class="crumbs"><a href="#start">Start</a> / Opis projektu</p>
     <h1>Opis projektu</h1>
-    <p class="lead" style="margin-top:1.25rem">Wirtualny spacer 3D po piwnicach obserwatorium. Zaprojektujemy interaktywną aplikację internetową, w której można zwiedzać pomieszczenia i korytarze obserwatorium w widoku pierwszoosobowym.</p>
-    <p>Model 3D powstanie ze skanów wykonanych na miejscu (metoda skanowania lub Gaussian Splatting, którą wybierzemy w grudniu). Aplikacja będzie miała sterowanie pierwszoosobowe, prosty interfejs oraz punkty informacyjne z opisami historycznymi.</p>
-    <p>Postępy prac opisuje <a href="#harmonogram">harmonogram</a>, a osoby odpowiedzialne za poszczególne części znajdziesz w zakładce <a href="#zespol">Zespół</a>.</p>
+    <p class="lead" style="margin-top:1.25rem">Interaktywna aplikacja webowa pozwalająca na wirtualne zwiedzanie terenu i poznawanie historii Obserwatorium Astronomicznego UMK mieszącego się w Piwnicach (około 15 km na północ od Torunia).</p>
+    <p>Głównym celem projektu jest popularyzacja nauki i zapewnienie zainteresowanym osobom możliwości cyfrowego zapoznania się z unikatową infrastrukturą badawczą dostępną w instytucie (np. teleskop Schmidta–Cassegraina czy 32-metrowy radioteleskop RT-4) i poznanie dziejów placówki bez wychodzenia z własnego domu.</p>
+    <p>Projekt powstał w ramach przedmiotu <em>Programowanie zespołowe</em> na studiach niestacjonarnych UMK w roku akademickim 2026/2027.</p>
     
+    <h2>⚙️ Główne funkcje aplikacji</h2>
+    <ul>
+      <li><strong>Swobodna eksploracja 3D </strong> – płynne poruszanie się po terenie obserwatorium w perspektywie FPP. Aplikacja obsługuje klasyczne sterowanie na komputerach (WASD + myszka) oraz dotykowy interfejs na urządzeniach mobilnych.</li>
+      <li><strong>System kolizji i nawigacji </strong> – niewidzialne bariery (kolizje) zapobiegające przenikaniu przez ściany i ogrodzenia. Implementacja mapy obiektu z zaznaczonymi kluczowymi obiektami.</li>
+      <li><strong>Interaktywne punkty informacyjne</strong> – klikalne znaczniki i nagrania dźwiękowe rozmieszczone w przestrzeni 3D, prezentujące ciekawostki historyczne, zdjęcia archiwalne oraz przeznaczenie i dane techniczne aparatury naukowej.</li>
+      <li><strong>Optymalizacja pod kątem przeglądarek</strong> – płynne działanie sceny 3D na różnych urządzeniach i przeglądarkach dzięki kompresji chmury punktów/geometrii oraz progresywnemu ładowaniu zasobów.</li>
+    </ul>
+    
+    <h2>🖥️ Wykorzystane technologie</h2>
+    <ul>
+      <li><strong>Pozyskiwanie materiałów i rekonstrukcja 3D</strong> – fotogrametria/3D Gaussian Splatting (przetwarzanie nagrań i skanów z wizji lokalnej w fotorealistyczną scenę przestrzenną).</li>
+      <li><strong>Obróbka geometrii</strong> – Blender, CloudCompare oraz narzędzia do edycji splatów (oczyszczanie siatki, przygotowanie uproszczonych kolizji ścian i optymalizacja modelu pod kątem WebGL).</li>
+      <li><strong>Silnik webowy i frontend</strong> – Three.js/React Three Fiber wraz z TypeScriptem do renderowania sceny 3D w przeglądarce, obsługi kamery FPP oraz budowy interfejsu użytkownika.</li>
+      <li><strong>Organizacja pracy zespołowej</strong> – Git/GitHub + komunikatory (Discord, Messenger, WhatsApp) + strona WWW.</li>
+    </ul>
+
+    <!-- <p style="margin-top:2rem">Postępy prac opisuje <a href="#harmonogram">harmonogram</a>, a osoby odpowiedzialne za poszczególne części znajdziesz w zakładce <a href="#zespol">Zespół</a>.</p> -->
+  
+    <p class="opis-end" style="margin-bottom:0">Postępy prac opisuje <a href="#harmonogram">harmonogram</a>, a osoby odpowiedzialne za poszczególne części znajdziesz w zakładce <a href="#zespol">Zespół</a>.</p>
+
+    <div style="display:flex;justify-content:center;margin-top:1.75rem" aria-hidden="true">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#222759" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44"/>
+        <path d="m13.56 11.747 4.332-.924"/>
+        <path d="m16 21-3.105-6.21"/>
+        <path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"/>
+        <path d="m6.158 8.633 1.114 4.456"/>
+        <path d="m8 21 3.105-6.21"/>
+        <circle cx="12" cy="13" r="2"/>
+      </svg>
+    </div>
   </div>
 </section>
 
 <section class="view" id="zespol" hidden>
   <div class="wrap">
-    <p class="crumbs"><a href="#start">Start</a> / Zespół</p>
     <h1>Zespół</h1>
     <p class="lead" style="margin-top:1.25rem">Osoby prowadzące projekt i obszary, za które odpowiadają.</p>
     <ul class="team">
       <li class="person"><div><b>Michał Burzański</b><small>Koordynator projektu</small></div></li>
-      <li class="person"><div><b>Hubert Brończyk</b><small>Kierownik projektu, back-end</small></div></li>
+      <li class="person"><div><b>Hubert Brończyk</b><small>Kierownik projektu</small></div></li>
       <li class="person"><div><b>Filip Litke</b><small>Strona projektu</small></div></li>
       <li class="person"><div><b>Kazimierz Gańcza</b><small>Strona projektu</small></div></li>
-      <li class="person"><div><b>Konrad Michalczyk</b><small>Zdjęcia, dokumentacja, harmonogram</small></div></li>
-      <li class="person"><div><b>Kamil Głowacki</b><small>Opis</small></div></li>
+      <li class="person"><div><b>Konrad Michalczyk</b><small>Harmonogram projektu</small></div></li>
+      <li class="person"><div><b>Kamil Głowacki</b><small>Opis projektu</small></div></li>
     </ul>
   </div>
 </section>
 
 <section class="view" id="harmonogram" hidden>
   <div class="wrap">
-    <p class="crumbs"><a href="#start">Start</a> / Harmonogram</p>
     <h1>Harmonogram</h1>
     <h2 class="stage">Start projektu</h2>
-    <ol class="timeline"><li><time>23.10.2026</time>Pierwsze spotkanie zespołu, burza mózgów, wstępna analiza koncepcji i spisanie pomysłów.</li><li><time>26.11.2026</time>Wybór tematu projektu (Wirtualny spacer 3D po piwnicach obserwatorium), utworzenie strony internetowej projektu, podział ról i obowiązków w zespole oraz zaplanowanie dalszych prac.</li></ol>
+    <ol class="timeline"><li><time>23.10.2026</time>Pierwsze spotkanie zespołu, burza mózgów, wstępna analiza koncepcji i spisanie pomysłów.</li><li><time>26.11.2026</time>Wybór tematu projektu (Wirtualny spacer po Obserwatorium Astronomicznym w Piwnicach), utworzenie strony internetowej projektu, podział ról i obowiązków w zespole oraz zaplanowanie dalszych prac.</li></ol>
     <h2 class="stage">Etap I – Koncepcja i przygotowanie</h2>
-    <ol class="timeline"><li><time>Grudzień 2026 (połowa miesiąca)</time>Spotkanie organizacyjne: ostateczny wybór stosu technologicznego (metoda skanowania 3D / Gaussian Splatting oraz silnik webowy).</li><li><time>Grudzień 2026 (koniec miesiąca)</time>Ustalenie oficjalnej nazwy projektu, zdefiniowanie grupy docelowej (profilu użytkownika) oraz specyfikacja wymagań funkcjonalnych.</li></ol>
+    <ol class="timeline"><li><time>Grudzień 2026 (połowa miesiąca)</time>Spotkanie organizacyjne: ostateczny wybór stosu technologicznego (metoda skanowania 3D/Gaussian Splatting oraz silnik webowy).</li><li><time>Grudzień 2026 (koniec miesiąca)</time>Ustalenie oficjalnej nazwy projektu, zdefiniowanie grupy docelowej (profilu użytkownika) oraz specyfikacja wymagań funkcjonalnych.</li></ol>
     <h2 class="stage">Etap II – Pozyskanie danych i budowa modelu 3D</h2>
-    <ol class="timeline"><li><time>Styczeń 2027</time>Wizja lokalna w piwnicach obserwatorium, zaplanowanie trasy i oświetlenia oraz przeprowadzenie próbnych skanów i nagrań testowych.</li><li><time>Luty 2027</time>Właściwa akwizycja danych w terenie (skanowanie wszystkich pomieszczeń i korytarzy) oraz wstępne przetwarzanie materiału.</li><li><time>Marzec 2027</time>Generowanie finalnego modelu 3D, oczyszczanie geometrii, przygotowanie kolizji (ścian) oraz optymalizacja pod kątem wydajności w przeglądarce.</li></ol>
+    <ol class="timeline"><li><time>Styczeń 2027</time>Wizja lokalna na terenie obserwatorium, zaplanowanie trasy i oświetlenia oraz przeprowadzenie próbnych skanów i nagrań testowych.</li><li><time>Luty 2027</time>Właściwa akwizycja danych w terenie (skanowanie wszystkich pomieszczeń i korytarzy) oraz wstępne przetwarzanie materiału.</li><li><time>Marzec 2027</time>Generowanie finalnego modelu 3D, oczyszczanie geometrii, przygotowanie kolizji (ścian) oraz optymalizacja pod kątem wydajności w przeglądarce.</li></ol>
     <h2 class="stage">Etap III – Aplikacja webowa, testy i wdrożenie</h2>
     <ol class="timeline"><li><time>Kwiecień 2027</time>Implementacja interaktywnego spaceru 3D na stronie WWW (sterowanie pierwszoosobowe, interfejs użytkownika, punkty informacyjne z opisami historycznymi).</li><li><time>Maj 2027</time>Testy wydajnościowe na różnych urządzeniach i przeglądarkach, optymalizacja ładowania sceny oraz wdrożenie poprawek UX.</li><li><time>Czerwiec 2027</time>Finalizacja dokumentacji projektowej, publikacja gotowej wersji aplikacji i prezentacja końcowa projektu.</li></ol>
   </div>
@@ -174,16 +274,21 @@ footer .wrap{padding-top:1.5rem;padding-bottom:1.5rem}
 
 <section class="view" id="dokumentacja" hidden>
   <div class="wrap">
-    <p class="crumbs"><a href="#start">Start</a> / Dokumentacja</p>
     <h1>Dokumentacja</h1>
-    <p class="lead" style="margin-top:1.25rem">Pełna dokumentacja projektu jest dostępna w formacie PDF.</p>
-    <a class="doc" href="#dokumentacja" id="pdf">Pobierz dokumentację (PDF)</a>
+    <p style="margin-top:1.25rem">Pełna dokumentacja projektu jest dostępna w formacie PDF.</p>
+    <span class="doc disabled" aria-disabled="true">Pobierz dokumentację (PDF)</span>
+    <p class="sep">Kod źródłowy projektu znajdziesz w repozytorium na GitHubie.</p>
+    <a class="doc repo" href="https://github.com/ilajboi/wirtualny-spacer-obserwatorium" target="_blank" rel="noopener noreferrer" style="margin-top:.5rem"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Otwórz repozytorium na GitHubie</a>
   </div>
 </section>
-
 </main>
 
-<footer><div class="wrap">Centrum Astronomiczne – strona projektu</div></footer>
+<footer>
+  <div class="wrap">
+    <div>Zespół nr 4 • Programowanie zespołowe 2026/2027 (NSI) • Wydział Matematyki i Informatyki UMK</div>
+    <div style="margin-top:.35rem;font-size:.875rem;opacity:.85">Ostatnia aktualizacja strony: <time id="last-update" datetime="2026-11-27">27.11.2026 r.</time></div>
+  </div>
+</footer>
 
 <script>
 (function(){
@@ -198,12 +303,47 @@ footer .wrap{padding-top:1.5rem;padding-bottom:1.5rem}
       if(a.getAttribute("data-nav")===id)a.setAttribute("aria-current","page");
       else a.removeAttribute("aria-current");
     });
-    var titles={start:"Centrum Astronomiczne – strona projektu",opis:"Opis projektu",zespol:"Zespół",harmonogram:"Harmonogram",dokumentacja:"Dokumentacja"};
-    document.title=id==="start"?titles.start:titles[id]+" – Centrum Astronomiczne";
+    var titles={start:"Wirtualny spacer 3D - strona projektu",opis:"Opis projektu",zespol:"Zespół",harmonogram:"Harmonogram",dokumentacja:"Dokumentacja"};
+    document.title=id==="start"?titles.start:titles[id]+" – Wirtualny spacer 3D";
     window.scrollTo(0,0);
   }
   window.addEventListener("hashchange",show);
   show();
+
+  /* Skrypt animacji migającego kursora */
+  var words = ["Interaktywny spacer 3D", "Obserwatorium Astronomiczne UMK", "Projekt zespołowy", "Bliżej gwiazd...", "Historia Instytutu Astronomii UMK"];
+  var el = document.getElementById("brand-type");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (el && !reduceMotion) {
+    var wordIndex = 0;
+    var charIndex = words[0].length;
+    var isDeleting = true;
+
+    function typeLoop() {
+      var currentWord = words[wordIndex];
+      if (isDeleting) {
+        charIndex--;
+        el.textContent = currentWord.substring(0, charIndex);
+      } else {
+        charIndex++;
+        el.textContent = currentWord.substring(0, charIndex);
+      }
+
+      var speed = isDeleting ? 50 : 95;
+
+      if (!isDeleting && charIndex === currentWord.length) {
+        speed = 2200;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        speed = 400;
+      }
+      setTimeout(typeLoop, speed);
+    }
+    setTimeout(typeLoop, 2200);
+  }
 })();
 </script>
 </body>
